@@ -1,0 +1,11 @@
+build/
+.DS_Store
+.vscode/
+*.user
+*.tmp
+
+# Рабочая база контактов
+/contacts.txt
+
+# Локальные настройки подключения
+/config.ini
