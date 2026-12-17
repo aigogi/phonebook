@@ -10,4 +10,7 @@ add_executable(phonebook
     src/Validator.cpp
     src/Contact.cpp
     src/FileStorage.cpp
+    src/TextUtil.cpp
+    src/PhoneBook.cpp
+    src/ConsoleUI.cpp
 )

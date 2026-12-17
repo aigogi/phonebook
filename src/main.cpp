@@ -1,32 +1,15 @@
-#include <iostream>
 #include <memory>
+#include <string>
+#include "ConsoleUI.h"
 #include "FileStorage.h"
+#include "PhoneBook.h"
 
-int main() {
-    // Работаем через интерфейс, а не через конкретный класс
-    std::unique_ptr<IContactStorage> storage =
-        std::make_unique<FileStorage>("contacts_test.txt");
+int main(int argc, char* argv[]) {
+    // Путь к файлу можно передать аргументом, по умолчанию contacts.txt
+    std::string path = (argc > 1) ? argv[1] : "contacts.txt";
 
-    Contact c;
-    c.setLastName("  Иванов ");
-    c.setFirstName("Анна-Мария");
-    c.setMiddleName("");
-    c.setAddress("СПб, Невский пр., 1");
-    c.setEmail(" anna @ mail.ru ");
-    c.setBirthDate("29.02.2000");
-    c.addPhone(PhoneType::Work, "+7(812)123-45-67");
-    c.addPhone(PhoneType::Home, "88121234567");
-
-    storage->save({c});
-    std::cout << "Сохранено. Загружаем обратно...\n";
-
-    auto loaded = storage->load();
-    for (const auto& x : loaded) {
-        std::cout << x.lastName() << " " << x.firstName() << ", "
-                  << x.email() << ", "
-                  << (x.birthDate() ? x.birthDate()->toString() : "-") << "\n";
-        for (const auto& p : x.phones())
-            std::cout << "  " << phoneTypeToString(p.type) << ": " << p.number << "\n";
-    }
+    PhoneBook book(std::make_unique<FileStorage>(path));
+    ConsoleUI ui(book);
+    ui.run();
     return 0;
 }
