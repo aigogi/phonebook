@@ -9,4 +9,5 @@ add_executable(phonebook
     src/Date.cpp
     src/Validator.cpp
     src/Contact.cpp
+    src/FileStorage.cpp
 )
