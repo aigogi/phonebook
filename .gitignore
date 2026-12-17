@@ -1,4 +1,3 @@
-
 build/
 .DS_Store
 .vscode/
@@ -7,3 +6,6 @@ build/
 
 # Рабочая база контактов
 /contacts.txt
+
+# Локальные настройки подключения
+/config.ini
